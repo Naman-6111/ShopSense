@@ -1,0 +1,19 @@
+{
+  "name": "shopsense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopSense — AI-powered e-commerce & smart billing platform (MERN + Stripe + Python ML)",
+  "scripts": {
+    "install-all": "npm install && npm --prefix server install && npm --prefix client install && python -m pip install -r ml-service/requirements.txt",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev",
+    "ml": "python ml-service/app.py",
+    "build": "npm --prefix client run build",
+    "seed:reset": "node server/src/seed.js",
+    "dev": "concurrently -n api,ml,web -c cyan,magenta,green \"npm run server\" \"npm run ml\" \"npm run client\"",
+    "dev:kill": "npx --yes kill-port 5000 5001 5173"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
